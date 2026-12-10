@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10363D"/>
+      <stop offset="100%" stop-color="#205C61"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="120" fill="url(#bg3)"/>
+  <circle cx="120" cy="120" r="106" fill="none" stroke="#6BE8CE" stroke-opacity="0.28" stroke-width="2"/>
+  <!-- Hair bun & back -->
+  <circle cx="120" cy="48" r="22" fill="#1F1E26"/>
+  <path d="M74 108 C70 144 76 176 90 190 L150 190 C164 176 170 144 166 108 C162 64 142 52 120 52 C98 52 78 64 74 108 Z" fill="#1F1E26"/>
+  <!-- Shoulders -->
+  <path d="M46 226 C52 178 82 160 120 160 C158 160 188 178 194 226 Z" fill="#6BE8CE"/>
+  <path d="M98 160 C106 176 134 176 142 160 Z" fill="#0F353B" opacity="0.25"/>
+  <!-- Neck -->
+  <rect x="108" y="136" width="24" height="28" rx="12" fill="#D79976"/>
+  <!-- Face -->
+  <ellipse cx="120" cy="105" rx="36" ry="42" fill="#E8AC8B"/>
+  <!-- Hair part -->
+  <path d="M84 96 C88 66 106 56 120 58 C134 56 152 66 156 96 C140 82 128 78 120 74 C112 78 100 82 84 96 Z" fill="#1F1E26"/>
+  <!-- Eyes -->
+  <circle cx="105" cy="103" r="3.5" fill="#1F1E26"/>
+  <circle cx="135" cy="103" r="3.5" fill="#1F1E26"/>
+  <path d="M97 93 Q105 89 113 93" fill="none" stroke="#1F1E26" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M127 93 Q135 89 143 93" fill="none" stroke="#1F1E26" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Smile -->
+  <path d="M108 122 Q120 131 132 122" fill="none" stroke="#8C4A38" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+

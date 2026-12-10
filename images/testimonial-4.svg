@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#173D47"/>
+      <stop offset="100%" stop-color="#296770"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="120" fill="url(#bg4)"/>
+  <circle cx="120" cy="120" r="106" fill="none" stroke="#F6C27A" stroke-opacity="0.28" stroke-width="2"/>
+  <!-- Shoulders -->
+  <path d="M44 226 C50 176 80 158 120 158 C160 158 190 176 196 226 Z" fill="#2A4C58"/>
+  <path d="M100 158 L120 184 L140 158 Z" fill="#F6C27A"/>
+  <!-- Neck -->
+  <rect x="106" y="135" width="28" height="30" rx="12" fill="#D59A78"/>
+  <!-- Face -->
+  <ellipse cx="120" cy="102" rx="39" ry="45" fill="#E6AB8A"/>
+  <!-- Curly/styled hair -->
+  <path d="M79 94 C76 58 98 42 122 44 C148 44 164 60 161 94 C152 78 136 68 120 72 C102 68 88 78 79 94 Z" fill="#24222A"/>
+  <circle cx="96" cy="58" r="12" fill="#24222A"/>
+  <circle cx="118" cy="52" r="13" fill="#24222A"/>
+  <circle cx="140" cy="58" r="12" fill="#24222A"/>
+  <!-- Eyes -->
+  <circle cx="104" cy="102" r="3.5" fill="#1C252C"/>
+  <circle cx="136" cy="102" r="3.5" fill="#1C252C"/>
+  <path d="M95 91 Q104 87 113 91" fill="none" stroke="#1C252C" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M127 91 Q136 87 145 91" fill="none" stroke="#1C252C" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Smile -->
+  <path d="M106 121 Q120 132 134 121" fill="none" stroke="#8C4A38" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+

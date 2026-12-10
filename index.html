@@ -5,641 +5,677 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sukoon</title>
-  <link rel="icon" href="/images/favicon-enhanced.png">
+  <title>Sukoon — Stress Relief &amp; Mental Wellness</title>
+  <link rel="icon" href="./images/favicon-enhanced.png" />
+  <link rel="apple-touch-icon" href="./images/favicon-enhanced.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#071a1d" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="/images/favicon-enhanced.png" />
-  <meta name="theme-color" content="#000000" />
-  <link rel="stylesheet" text="text/CSS"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-  <link rel="stylesheet" type="text/css"
-    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
-  <link rel="stylesheet" text="text/CSS"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
-<style>
-  html {
-    scroll-behavior: smooth;
-
-  }
-
-  .hidden {
-    visibility: hidden;
-  }
-
-  .back-top-wrap {
-    position: fixed;
-    bottom: 5rem;
-    right: 1rem;
-    background-color: #80F7D1;
-    padding: 1rem 1.2rem;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: .3s ease-in-out;
-    z-index: 100;
-  }
-
-  .back-top-wrap:hover {
-    background-color: #00a2ff;
-    color: #80F7D1;
-  }
-
-  .back-top-wrap:hover .fas.fa-arrow-up {
-    color: white;
-  }
-
-  .fas.fa-arrow-up {
-    color: #00488F;
-    transition: 0.3s ease-in-out;
-  }
-</style>
 
 <body onload="myFunction()">
+  <!-- Preloader -->
   <div class="loading-wrapper">
-    <img src="./logo.png" id="loading" />
+    <img src="./logo.png" id="loading" alt="Loading Sukoon" />
   </div>
 
   <!-- Back to top button -->
-  <div id="back-top-div" class="back-top-wrap">
+  <div id="back-top-div" class="back-top-wrap hidden" aria-label="Back to top">
     <i class="fas fa-arrow-up"></i>
   </div>
-  <header>
-    <nav class="nav" id="nav">
-      <div>
-        <a class="navbar-brand" href="#!"> <img src="logo.png" alt="Logo" class="logo" /></a>
-      </div>
-      <div class="nav-links" id="navLinks">
-        <ul class="links" id="navmenu">
-          <li><a href="#">HOME</a></li>
-          <li><a href="#about">ABOUT</a></li>
-          <li><a href="#services">SERVICES </a></li>
-          <li><a href="html/contact.html">CONTACT US </a></li>
-        </ul>
-      </div>
-      <button class="login-button"><a href="html/login.html">SignUp / Login</a></button>
-      <div class="hamburger" id="ham">
-        <i class="cancel fa-solid fa-xmark"></i>
 
-        <svg class="burger" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024" height="1em" width="1em"
-          xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M904 160H120c-4.4 0-8 3.6-8 8v64c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-64c0-4.4-3.6-8-8-8zm0 624H120c-4.4 0-8 3.6-8 8v64c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-64c0-4.4-3.6-8-8-8zm0-312H120c-4.4 0-8 3.6-8 8v64c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-64c0-4.4-3.6-8-8-8z">
-          </path>
-        </svg>
-      </div>
-    </nav>
-    <div class="menu" id="menu">
-      <ul class="menu-link">
-        <li><a href="#">HOME</a></li>
-        <li><a href="#about">ABOUT</a></li>
-        <li><a href="#services">SERVICES </a></li>
-        <li><a href="html/contact.html">CONTACT US </a></li>
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a class="navbar-brand" href="#">
+      <img src="./logo.png" alt="Sukoon Logo" class="logo" />
+      <span class="brand-name">Sukoon</span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <ul class="links" id="navmenu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#creator">Creator</a></li>
+        <li><a href="#services">Therapies</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="html/contact.html">Contact</a></li>
       </ul>
     </div>
-    <div class="content">
-      <h1>Welcome to SUKOON</h1>
-      <div class="container">
-        <h3><span class="auto-type" style="font-size: 40px;font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;"></a></span></h3>
-      </div>
-      <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-      <script>
-        var typed = new Typed(".auto-type", {
-          strings: ["The one-step solution to get relief from your stress. Live a stress-free life!"],
-          typeSpeed: 50,
-          backspeed: 50,
-          loop: true
-        })
-      </script>
-      <a href="#services" class="rainbow-button" alt="Explore"></a>
-    </div>
 
+    <div class="nav-actions">
+      <button class="login-button"><a href="html/login.html">SignUp / Login</a></button>
+      <div class="hamburger" id="ham" aria-label="Toggle menu">
+        <i class="cancel fa-solid fa-xmark"></i>
+        <i class="burger fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="menu" id="menu">
+    <ul class="menu-link">
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#creator">Creator</a></li>
+      <li><a href="#services">Therapies</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="html/contact.html">Contact</a></li>
+      <li><a href="html/login.html">SignUp / Login</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <header>
+    <div class="hero-grid">
+      <div class="hero-copy" data-aos="fade-up" data-aos-duration="800">
+        <div class="section-eyebrow">
+          <i class="fa-solid fa-spa"></i> Mental Wellness &amp; Stress Relief
+        </div>
+        <h1>Find Your <span>Calm</span>, Live Stress-Free.</h1>
+        <div class="hero-typed-wrap">
+          <span class="auto-type"></span>
+        </div>
+        <div class="hero-cta-row">
+          <a href="#services" class="btn-primary">
+            Explore Therapies <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#creator" class="btn-secondary">
+            Meet the Creator <i class="fa-regular fa-user"></i>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>9+</strong>
+            <span>Curated Therapies</span>
+          </div>
+          <div class="hero-stat">
+            <strong>24/7</strong>
+            <span>Peaceful Access</span>
+          </div>
+          <div class="hero-stat">
+            <strong>100%</strong>
+            <span>Mindful &amp; Free</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Breathing Sanctuary Widget -->
+      <aside class="hero-sanctuary-card" id="breathCard" data-aos="zoom-in" data-aos-duration="900">
+        <div class="breath-title">60-Second Calm Reset</div>
+        <div class="breath-orb-wrap">
+          <div class="breath-ring"></div>
+          <div class="breath-orb" id="breathPhase">Breathe</div>
+        </div>
+        <p class="breath-caption">
+          Follow the glowing orb: inhale slowly as it expands, hold gently, and exhale stress away.
+        </p>
+        <button type="button" class="breath-toggle" id="breathToggle">
+          Pause Guide
+        </button>
+      </aside>
+    </div>
   </header>
 
   <!-- About Section -->
   <section id="about" class="about">
-    <h1 data-aos="flip-right">About Us</h1>
-    <div class="max-width">
-      <div data-aos="zoom-in" class="photo"><img src="./images/about.jpg" alt="" height="300px" width="330px"></div>
-      <div class="about-content">
-        <p data-aos="fade-left" class="text-1"> Sukoon is created by Kunal Deo with the aim to provide a <span>one step solution</span> to get relief from stress. </p>
-        <p data-aos="fade-left" class="text-3">We hope that everyone can live a <span>stress free life </span>with the
-          help of<span> sukoon.</span></p>
-      </div>
-    </div>
-    <h3><span style="color: rgb(91, 134, 150);">MEET THE CREATOR</span></h3>
+    <div class="section-shell">
+      <div class="about-grid">
+        <div class="about-visual" data-aos="fade-right" data-aos-duration="800">
+          <img src="./images/about-wellness.jpg" alt="Calm sunlit mindfulness space" loading="lazy" />
+          <div class="about-badge">
+            <i class="fa-solid fa-leaf"></i>
+            <div>
+              <strong>Daily Sanctuary</strong>
+              <span>Pause · Reflect · Recharge</span>
+            </div>
+          </div>
+        </div>
 
-    <div class="box">
-      <div data-aos="fade-up" data-aos-duration="800" class="card">
-        <img src="./logo.png" alt="Kunal Deo" loading="lazy">
-        <h5>Kunal Deo</h5>
-        <div class="pra">
-          <p>Creator &amp; Maintainer</p>
-          <a href="mailto:kunaldeo001@gmail.com"><button>Let's Connect</button></a>
+        <div class="about-content" data-aos="fade-left" data-aos-duration="800">
+          <div class="section-eyebrow">About Sukoon</div>
+          <h2>A Quiet Space Built to Ease Everyday Stress</h2>
+          <p>
+            Sukoon is created by <span>Kunal Deo</span> with the aim to provide a
+            <span>one-step solution</span> for managing stress, anxiety, and mental fatigue.
+          </p>
+          <p>
+            Whether you need a five-minute breathing reset between classes or work, calming soundscapes,
+            uplifting books, yoga poses, or professional support, Sukoon brings everything into one serene home.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar-chip">
+              <i class="fa-solid fa-headphones"></i>
+              <strong>Soothing Audio</strong>
+              <span>Music, nature &amp; podcasts</span>
+            </div>
+            <div class="pillar-chip">
+              <i class="fa-solid fa-book-open"></i>
+              <strong>Mindful Reading</strong>
+              <span>Quotes &amp; book wisdom</span>
+            </div>
+            <div class="pillar-chip">
+              <i class="fa-solid fa-heart-pulse"></i>
+              <strong>Guided Care</strong>
+              <span>Yoga, talk &amp; specialist help</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES SECTION -->
+  <!-- Meet the Creator Section -->
+  <section id="creator" class="creator-section">
+    <div class="section-shell">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-eyebrow">Meet The Creator</div>
+        <h2 class="section-title">Built With Care &amp; Purpose</h2>
+        <p class="section-subtitle">
+          Crafted individually to make mental wellness resources accessible, calming, and approachable.
+        </p>
+      </div>
+
+      <div class="creator-spotlight" data-aos="zoom-in" data-aos-duration="800">
+        <div class="creator-avatar-stage">
+          <div class="creator-halo"></div>
+          <div class="creator-avatar-frame">
+            <object type="image/svg+xml" data="./images/kunal-creator.svg" aria-label="Animated portrait of Kunal Deo">
+              <img src="./images/kunal-creator.svg" alt="Kunal Deo animated portrait" />
+            </object>
+          </div>
+        </div>
+
+        <div class="creator-info">
+          <div class="creator-role-row">
+            <span class="creator-tag"><i class="fa-solid fa-code"></i> Creator &amp; Maintainer</span>
+            <span class="creator-tag location"><i class="fa-solid fa-location-dot"></i> Bihar, India</span>
+          </div>
+          <h3>Kunal Deo</h3>
+          <p>
+            Hi, I'm Kunal Deo — creator and sole maintainer of Sukoon. My vision for Sukoon is to give anyone
+            feeling overwhelmed a gentle, clutter-free sanctuary where calming audio, mindful movement, laughter,
+            and thoughtful guidance are always one click away.
+          </p>
+          <a href="mailto:kunaldeo001@gmail.com" class="btn-primary">
+            <i class="fa-regular fa-envelope"></i> Let's Connect
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
   <section id="services">
-    <h1>Our Services</h1>
-    <div data-aos="zoom-in" data-aos-duration="800" class="container">
-      <div class="responsive audio">
-        <div class="round-image">
-          <img src="./images/audio.png" alt="audio" loading="lazy" />
-        </div>
-        <div class="description">
-          <h2>Audio Therapy</h2>
-          <p>
-            Listening to music & other audio files often enlightens our mood.
-          </p>
-          <a href="html/audioTherapy.html">
-            Let's Explore
-          </a>
-        </div>
+    <div class="section-shell">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-eyebrow">Our Therapies</div>
+        <h2 class="section-title">Choose What Your Mind Needs Today</h2>
+        <p class="section-subtitle">
+          Explore nine dedicated wellness experiences tailored to uplift your mood, body, and clarity.
+        </p>
       </div>
-      <div data-aos="zoom-in" data-aos-duration="800" class="responsive reading">
-        <div class="round-image">
-          <img src="./images/reading.png" alt="read" loading="lazy" />
-        </div>
-        <div class="description">
-          <h2>Reading Therapy</h2>
-          <p>
-            Motivational quotes and books can help us to divert and change our mood.
-          </p>
-          <a href="html/readingTherapy.html">
-            Let's Explore
-          </a>
-        </div>
-      </div>
-      <div data-aos="zoom-in" data-aos-duration="800" class="responsive yoga">
-        <div class="round-image">
-          <img src="./images/yoga.png" alt="yoga" loading="lazy" />
-        </div>
-        <div class="description">
-          <h2>Yoga Therapy</h2>
-          <p>
-            Yoga and exercise plays a very important role in our lives.
-          </p>
-          <a href="html/yogatherapy.html">
-            Let's Explore
-          </a>
-        </div>
-      </div>
-      <div data-aos="zoom-in" data-aos-duration="800" class="responsive laugh">
-        <div class="round-image">
-          <img src="./images/laughing.png" alt="laughing" />
-        </div>
-        <div class="description">
-          <h2>Laughing Therapy</h2>
-          <p>
-            Laughing is the only medicine which refreshes our mind.
-          </p>
-          <a href="html/laughTherapy.html">
-            Let's Explore
-          </a>
-        </div>
-      </div>
-      <div data-aos="zoom-in" data-aos-duration="800" class="responsive talk">
-        <div class="round-image">
-          <img src="./images/talking.png" loading="lazy" alt="talking" />
-        </div>
-        <div class="description">
-          <h2>Talking Therapy</h2>
-          <p>
-            A quick short conversation can often bring smile to our face.
-          </p>
-          <a href="html/talkingTherapy.html">
-            Let's Explore
-          </a>
-        </div>
-      </div>
-      <div data-aos="zoom-in" data-aos-duration="800" class="responsive doctor">
-        <div class="round-image">
-          <img src="./images/doctor.png" alt="doctor" loading="lazy" />
-        </div>
-        <div class="description">
-          <h2>Consult A Doctor</h2>
-          <p>
-            If you're facing too many problems, you should consult a doctor.
-          </p>
-          <a href="https://www.practo.com/counselling-psychology" target="_blank">
-            Let's Explore
-          </a>
-        </div>
-      </div>
-      <div class="responsive child">
-        <div class="round-image">
-          <img src="./images/child.jpg" alt="child" loading="lazy" />
-        </div>
-        <div class="description">
-          <h2>Child Therapy</h2>
-          <p>
-            Children make us forget about worries with their innocence.
-          </p>
-          <a href="./html/childTherapy.html">
-            Let's Explore
-          </a>
-        </div>
-      </div>
-      <div class="responsive spiritual">
-        <div class="round-image">
-          <img src="./images/spiritualtherapy.jpg" alt="spiritual" loading="lazy" />
-        </div>
-        <div class="description">
-          <h2>Spiritual Therapy</h2>
-          <p>
-            Helps you to become more mindful in your thinking.
-          </p>
-          <a href="./html/spirituality.html" target="_blank">
-            Let's Explore
-          </a>
-        </div>
-      </div>
-      <div class="responsive special">
-        <div class="round-image">
-          <img src="./images/specialtherapy.jpg" alt="special" loading="lazy" />
-        </div>
-        <div class="description">
-          <h2>Special Therapy</h2>
-          <p>
-            If you need special attention and help from us.
-          </p>
-          <a href="./html/specialTherapy.html" target="_blank">
-            Let's Explore
-          </a>
-        </div>
+
+      <div class="services-grid">
+        <article class="service-card" data-aos="fade-up" data-aos-delay="50">
+          <div class="service-media">
+            <img src="./images/service-audio.jpg" alt="Audio Therapy" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <h3>Audio Therapy</h3>
+            <p>Calming soundscapes, soothing music, and uplifting podcasts to gently quiet a busy mind.</p>
+            <a href="html/audioTherapy.html" class="service-link">
+              Let's Explore <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-media">
+            <img src="./images/service-reading.jpg" alt="Reading Therapy" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <h3>Reading Therapy</h3>
+            <p>Inspiring quotes, reflective articles, and curated books to shift perspective and restore hope.</p>
+            <a href="html/readingTherapy.html" class="service-link">
+              Let's Explore <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="service-media">
+            <img src="./images/service-yoga.jpg" alt="Yoga Therapy" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <h3>Yoga Therapy</h3>
+            <p>Mindful yoga postures and guided movement flows that release tension in body and breath.</p>
+            <a href="html/yogatherapy.html" class="service-link">
+              Let's Explore <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card" data-aos="fade-up" data-aos-delay="50">
+          <div class="service-media">
+            <img src="./images/service-laughing.jpg" alt="Laughing Therapy" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <h3>Laughing Therapy</h3>
+            <p>Lighthearted comedy, joyful moments, and humor therapy to refresh your mood instantly.</p>
+            <a href="html/laughTherapy.html" class="service-link">
+              Let's Explore <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-media">
+            <img src="./images/service-talking.jpg" alt="Talking Therapy" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <h3>Talking Therapy</h3>
+            <p>Supportive conversations, communication resources, and guidance to help you open up safely.</p>
+            <a href="html/talkingTherapy.html" class="service-link">
+              Let's Explore <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="service-media">
+            <img src="./images/service-doctor.svg" alt="Consult A Doctor" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <h3>Consult A Doctor</h3>
+            <p>Connect with qualified counseling psychologists and healthcare professionals whenever needed.</p>
+            <a href="https://www.practo.com/counselling-psychology" target="_blank" rel="noopener noreferrer" class="service-link">
+              Let's Explore <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card" data-aos="fade-up" data-aos-delay="50">
+          <div class="service-media">
+            <img src="./images/service-child.jpg" alt="Child Therapy" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <h3>Child Therapy</h3>
+            <p>Innocent, heartwarming moments and playful visuals that melt away daily stress.</p>
+            <a href="./html/childTherapy.html" class="service-link">
+              Let's Explore <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-media">
+            <img src="./images/service-spiritual.jpg" alt="Spiritual Therapy" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <h3>Spiritual Therapy</h3>
+            <p>Mindfulness, inner stillness, and spiritual reflections to ground your thoughts in peace.</p>
+            <a href="./html/spirituality.html" class="service-link">
+              Let's Explore <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="service-media">
+            <img src="./images/service-special.svg" alt="Special Therapy" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <h3>Special Therapy</h3>
+            <p>Dedicated support and tailored resources when you need extra care and personal attention.</p>
+            <a href="./html/specialTherapy.html" class="service-link">
+              Let's Explore <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- Testimonials Section -->
-  <!-- Testimonials Section -->
-  <section id="testimonial" class="section-100">
-    <div class="testimonials_heading">
-      <h1>Testimonials</h1>
+  <section id="testimonial" class="testimonials-section">
+    <div class="section-shell">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-eyebrow">Community Voices</div>
+        <h2 class="section-title">Stories of Calm &amp; Relief</h2>
+        <p class="section-subtitle">
+          How people use Sukoon to unwind, refocus, and bring balance back to their day.
+        </p>
+      </div>
     </div>
+
     <div class="testimonial-view">
       <div class="owl-carousel">
         <div class="testimonial-box">
-
           <figure class="testimonal-Card">
-            <blockquote> I've explored all therapy pages, but my fav one was audio therapy. It have different calming &
-              mood soothing sounds, there are also many podcasts as well. Sukoon website really helped me to get relief
-              from my stress.
-              <div class="arrow"></div>
-            </blockquote>
-            <img src="./images/Mohit.jpg" alt="sample3" />
-            <div class="author">
-              <h5>Mohit Namdev</h5>
+            <div>
+              <div class="quote-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <blockquote>
+                I've explored all therapy pages, and my favorite is Audio Therapy. The calming sounds and podcasts
+                genuinely helped me unwind and find relief from daily stress.
+              </blockquote>
             </div>
-        </div>
-        <div class="testimonial-box">
-          <!-- <i class="fa fa-quote-left quote-icon"></i> -->
-          <figure class="testimonal-Card hover">
-            <blockquote> I'm really loving the laughing therapy and reading therapy pages. The standup videos present in
-              the laughing therapy page cheer me up, and the quotes present in the reading therapy page are really
-              motivating. <div class="arrow"></div>
-            </blockquote>
-            <img src="./images/vanshita.jpg" alt="sample47" />
-            <div class="author">
-              <h5>Vanshita Mathur</h5>
+            <div class="testimonial-author">
+              <img src="./images/testimonial-1.svg" alt="Mohit Namdev" />
+              <div>
+                <h5>Mohit Namdev</h5>
+                <span>Audio Therapy Listener</span>
+              </div>
             </div>
           </figure>
         </div>
+
         <div class="testimonial-box">
-          <!-- <i class="fa fa-quote-left quote-icon"></i> -->
           <figure class="testimonal-Card">
-            <blockquote>As a student, I love using this website, sukoon is like having a personal therapist. Features
-              and UI of the website is amazing and it really helped me to manage a lot of my anxiety and stress. I also
-              feel much supported by the lines of quotes than a human.
-              <div class="arrow"></div>
-            </blockquote>
-            <img src="./images/Shravani Kaware.jpg" alt="sample17" />
-            <div class="author">
-              <h5>Shravani Kaware</h5>
+            <div>
+              <div class="quote-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <blockquote>
+                I'm really loving the Laughing Therapy and Reading Therapy pages. The comedy clips cheer me up
+                and the curated quotes keep me grounded and motivated.
+              </blockquote>
+            </div>
+            <div class="testimonial-author">
+              <img src="./images/testimonial-2.svg" alt="Vanshita Mathur" />
+              <div>
+                <h5>Vanshita Mathur</h5>
+                <span>Reading &amp; Laughing Therapy</span>
+              </div>
             </div>
           </figure>
-
         </div>
+
         <div class="testimonial-box">
-          <!-- <i class="fa fa-quote-left quote-icon"></i> -->
           <figure class="testimonal-Card">
-            <blockquote>I'm really liking Audio, Reading and Yoga therapy because it's helpful for me during studying
-              time and last but not least Laughing therapy is also my favorite because whenever I am feeling lonely at
-              that time I am watching my childhoods cartoon show like Mr. bean and also watching memes.
-              <div class="arrow"></div>
-            </blockquote>
-            <img src="./images/Kelvin Parmar.jpg" alt="sample17" />
-            <div class="author">
-              <h5>Kelvin Parmar</h5>
+            <div>
+              <div class="quote-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <blockquote>
+                As a student, Sukoon feels like a pocket wellness companion. The calm interface helped me manage
+                exam anxiety and reconnect with positive habits.
+              </blockquote>
+            </div>
+            <div class="testimonial-author">
+              <img src="./images/testimonial-3.svg" alt="Shravani Kaware" />
+              <div>
+                <h5>Shravani Kaware</h5>
+                <span>Student Wellness User</span>
+              </div>
             </div>
           </figure>
+        </div>
 
+        <div class="testimonial-box">
+          <figure class="testimonal-Card">
+            <div>
+              <div class="quote-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <blockquote>
+                Audio, Reading, and Yoga therapies keep me focused while studying, and Laughing Therapy always
+                lifts my spirits whenever I feel lonely or drained.
+              </blockquote>
+            </div>
+            <div class="testimonial-author">
+              <img src="./images/testimonial-4.svg" alt="Kelvin Parmar" />
+              <div>
+                <h5>Kelvin Parmar</h5>
+                <span>Yoga &amp; Mindfulness User</span>
+              </div>
+            </div>
+          </figure>
         </div>
       </div>
-    </div>
-    </div>
-  </section>
-  <!-- Faq section -->
-  <section class="faq">
-    <div class="faq_heading">
-      <h1>Frequently Asked Questions</h1>
-    </div>
-    <div class="accordion">
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>Who are we and what do we do?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p>Sukoon is created by Kunal Deo with the aim
-            to provide a one step solution to get relief from stress. We hope that everyone can live a
-            stress free life with the help of sukoon.</p>
-        </div>
-      </div>
-
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>What are the services we offer?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p>We offer multiple services like:
-            <br>
-            1. Audio Therapy
-            <br>
-            2. Reading Therapy
-            <br>
-            3. Yoga Therapy
-            <br>
-            4. Laughing Therapy
-            <br>
-            5. Talking Therapy
-            <br>
-            6. Doctor Consultation
-            <br>
-            7. Child Therapy
-            <br>
-            8. Spiritual Therapy
-          </p>
-        </div>
-      </div>
-
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>How can you Contact Us?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p> You can contact us via <a class="email" href="mailto:sukoon665@gmail.com">sukoon665@gmail.com</a>
-          </p>
-        </div>
-      </div>
-
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Reading Therapy?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p>Reading therapy is a creative art therapy that uses literature to support good
-            mental health and is a versatile and cost-effective treatment. It includes storytelling or the reading of
-            specific texts.</p>
-        </div>
-      </div>
-
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Audio Therapy?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p>Audio Therapy includes auditory and vibratory inputs which are used to influence a person's psychological
-            state, includes sound healing, vibroacoustic sound therapy, music, and music therapy.</p>
-        </div>
-      </div>
-
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Yoga Therapy?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p>Yoga therapy uses yoga postures, breathing exercises, meditation, and guided imagery to improve mental and
-            physical health.</p>
-        </div>
-      </div>
-
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Laughing Therapy?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p>Laughing therapy uses humor to help relieve pain and stress and improve a person's sense of well-being
-            through jokes and playful exercises that encourage hearty, continuous, and lively laughter.</p>
-        </div>
-      </div>
-
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Talking Therapy?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p>Talking therapy involves talking to someone to help deal with negative feelings or other mental health
-            problems. It helps shy individuals open up their problems to others so that they can help them overcome
-            them.</p>
-        </div>
-      </div>
-
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Child Therapy?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p>Child therapy includes the watching of cute videos and images of children, as children make us
-            forget about our problems with their innocence and cuteness.</p>
-        </div>
-      </div>
-
-      <div class="accordion__item">
-        <button class="accordion__btn">
-
-          <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Spritual Therapy?</span>
-          <span class="accordion__icon"><i class="fa fa-plus"></i></span>
-        </button>
-
-        <div class="accordion__content">
-          <p>Spiritual therapy is a form of counseling that attempts to treat a person's soul as well as mind and body
-            by accessing individual belief systems and using
-            that faith in a higher power to explore areas of conflict in life.</p>
-        </div>
-      </div>
-    </div>
     </div>
   </section>
 
-  <!-- footer start -->
+  <!-- FAQ Section -->
+  <section id="faq" class="faq">
+    <div class="section-shell">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-eyebrow">Questions &amp; Answers</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know about Sukoon and its therapies.</p>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion__item">
+          <button class="accordion__btn" type="button">
+            <span class="accordion__caption"><i class="far fa-lightbulb"></i>Who created Sukoon and what is its goal?</span>
+            <span class="accordion__icon"><i class="fa fa-plus"></i></span>
+          </button>
+          <div class="accordion__content">
+            <p>
+              Sukoon is created by Kunal Deo with the aim to provide a one-step solution to get relief from stress.
+              We hope everyone can live a calmer, stress-free life with the help of Sukoon.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button class="accordion__btn" type="button">
+            <span class="accordion__caption"><i class="far fa-lightbulb"></i>What are the services we offer?</span>
+            <span class="accordion__icon"><i class="fa fa-plus"></i></span>
+          </button>
+          <div class="accordion__content">
+            <p>
+              Sukoon offers 9 guided categories: Audio Therapy, Reading Therapy, Yoga Therapy, Laughing Therapy,
+              Talking Therapy, Doctor Consultation, Child Therapy, Spiritual Therapy, and Special Therapy.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button class="accordion__btn" type="button">
+            <span class="accordion__caption"><i class="far fa-lightbulb"></i>How can you contact us?</span>
+            <span class="accordion__icon"><i class="fa fa-plus"></i></span>
+          </button>
+          <div class="accordion__content">
+            <p>
+              For general website queries you can write to <a class="email" href="mailto:sukoon665@gmail.com">sukoon665@gmail.com</a>,
+              or reach Kunal Deo directly at <a class="email" href="mailto:kunaldeo001@gmail.com">kunaldeo001@gmail.com</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button class="accordion__btn" type="button">
+            <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Reading &amp; Audio Therapy?</span>
+            <span class="accordion__icon"><i class="fa fa-plus"></i></span>
+          </button>
+          <div class="accordion__content">
+            <p>
+              Reading therapy uses literature, stories, and uplifting quotes to support mental clarity, while Audio
+              Therapy uses soothing music, ambient sound healing, and podcasts to relax your nervous system.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button class="accordion__btn" type="button">
+            <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Yoga, Laughing &amp; Talking Therapy?</span>
+            <span class="accordion__icon"><i class="fa fa-plus"></i></span>
+          </button>
+          <div class="accordion__content">
+            <p>
+              Yoga therapy combines gentle postures, breathing, and meditation; Laughing therapy lifts your mood through
+              humor; and Talking therapy helps you process feelings through open, supportive communication.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button class="accordion__btn" type="button">
+            <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Child &amp; Spiritual Therapy?</span>
+            <span class="accordion__icon"><i class="fa fa-plus"></i></span>
+          </button>
+          <div class="accordion__content">
+            <p>
+              Child therapy brings joy through wholesome, innocent moments, while Spiritual therapy helps cultivate
+              mindfulness, reflection, and inner calm.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer>
     <div class="footer-container">
-      <!--logo and info column-->
-      <div class="col">
-        <!--logo insert-->
-        <img src="logo.png" alt="logo" class="footlogo" />
-        <div class="footercontent">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="./logo.png" alt="Sukoon Logo" class="footlogo" />
           <h2 class="footerheading">Sukoon</h2>
-          <p class="footerpara">go stress free</p>
         </div>
+        <p class="footerpara">
+          Your calm companion for stress relief, mindful breathing, and everyday emotional balance.
+        </p>
       </div>
 
-      <!--ADDRESS COLUMN-->
-
       <div class="footer-side-col">
-        <div class="col">
-          <h3>
-            ADDRESS
-            <div class="underline"><span></span></div>
-          </h3>
-          <p>West Bengal, India</p>
+        <div>
+          <h3>Address</h3>
+          <p>Bihar, India</p>
           <p class="email-id"><a href="mailto:sukoon665@gmail.com">sukoon665@gmail.com</a></p>
         </div>
-        <!--HOME COLUMN-->
-        <div class="col">
-          <h3>HOME</h3>
+
+        <div>
+          <h3>Home</h3>
           <ul>
             <li><a href="#about">About Us</a></li>
-            <li>
-              <a href="./CODE_OF_CONDUCT.md">Code Of Conduct</a>
-            </li>
-            <li>
-              <a href="./CONTRIBUTING.md">Contribute</a>
-            </li>
+            <li><a href="#creator">Creator</a></li>
+            <li><a href="./CODE_OF_CONDUCT.md">Code Of Conduct</a></li>
+            <li><a href="./CONTRIBUTING.md">Contribute</a></li>
           </ul>
         </div>
-        <!--OUR SERVICES COLUMN-->
-        <div class="col">
-          <h3>
-            SERVICES
-            <div class="underline"><span></span></div>
-          </h3>
+
+        <div>
+          <h3>Services</h3>
           <ul>
-            <li>
-              <a href="https://sukoon-stress-free.netlify.app/html/audiotherapy">Audio Therapy</a>
-            </li>
-            <li>
-              <a href="https://sukoon-stress-free.netlify.app/html/readingtherapy">Reading Therapy</a>
-            </li>
-            <li>
-              <a href="https://sukoon-stress-free.netlify.app/html/yogatherapy.html">Yoga Therapy</a>
-            </li>
-            <li>
-              <a href="https://sukoon-stress-free.netlify.app/html/laughTherapy.html">Laughing Therapy</a>
-            </li>
-            <li>
-              <a href="https://sukoon-stress-free.netlify.app/html/talkingtherapy">Talking Therapy</a>
-            </li>
-            <li>
-              <a href="https://www.practo.com/counselling-psychology">Consult a Doctor</a>
-            </li>
-            <li>
-              <a href="https://sukoon-stress-free.netlify.app/html/childTherapy">Child Therapy</a>
-            </li>
-            <li>
-              <a href="https://sukoon-stress-free.netlify.app/html/spirituality">Spiritual Therapy</a>
-            </li>
-            <li>
-              <a href="https://sukoon-stress-free.netlify.app/html/specialTherapy">Special Therapy</a>
-            </li>
+            <li><a href="html/audioTherapy.html">Audio Therapy</a></li>
+            <li><a href="html/readingTherapy.html">Reading Therapy</a></li>
+            <li><a href="html/yogatherapy.html">Yoga Therapy</a></li>
+            <li><a href="html/laughTherapy.html">Laughing Therapy</a></li>
+            <li><a href="html/talkingTherapy.html">Talking Therapy</a></li>
+            <li><a href="https://www.practo.com/counselling-psychology" target="_blank" rel="noopener noreferrer">Consult a Doctor</a></li>
+            <li><a href="html/childTherapy.html">Child Therapy</a></li>
+            <li><a href="html/spirituality.html">Spiritual Therapy</a></li>
+            <li><a href="html/specialTherapy.html">Special Therapy</a></li>
           </ul>
         </div>
-        <!--CONTACTS COLUMN-->
-        <div class="col">
-          <h3>
-            CONTACTS
-            <div class="underline"><span></span></div>
-          </h3>
+
+        <div>
+          <h3>Contacts</h3>
           <div class="social-menu">
             <ul>
-              <a href="https://twitter.com/sukoon665" target="_blank">
-                <li id="social-twitter"><i class="fab fa-2x fa-twitter"></i></li>
+              <a href="https://twitter.com/sukoon665" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                <li id="social-twitter"><i class="fab fa-twitter"></i></li>
               </a>
-              <a href="https://www.linkedin.com/in/sukoon-web-820705238" target="_blank">
-                <li id="social-linkedin"><i class="fab fa-2x fa-linkedin-in"></i></li>
+              <a href="https://www.linkedin.com/in/sukoon-web-820705238" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <li id="social-linkedin"><i class="fab fa-linkedin-in"></i></li>
+              </a>
+              <a href="mailto:kunaldeo001@gmail.com" aria-label="Email Kunal Deo">
+                <li id="social-email"><i class="fa-regular fa-envelope"></i></li>
               </a>
             </ul>
           </div>
         </div>
       </div>
     </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Sukoon. Created by Kunal Deo.</span>
+      <span>Bihar, India</span>
     </div>
   </footer>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
   <script>
-
-    let preloader = document.querySelector(".loading-wrapper");
+    const preloader = document.querySelector(".loading-wrapper");
     function myFunction() {
-      preloader.style.display = 'none';
-      document.body.style.overflow = 'auto';
+      if (preloader) {
+        preloader.style.display = "none";
+      }
+      document.body.style.overflowY = "auto";
     }
-    let navbar = document.querySelector("#nav");
-    let navmenu = document.querySelector("#navmenu");
 
-    window.onscroll = function () {
-      if (window.pageYOffset >= navmenu.offsetTop) {
-        navbar.classList.add("sticky");
+    const navbar = document.querySelector("#nav");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add("nav-active");
       } else {
-        navbar.classList.remove("sticky");
+        navbar.classList.remove("nav-active");
       }
-    };
+    });
 
-    window.onscroll = () => {
-      if (window.scrollY > 100) {
-        navbar.classList.add('nav-active');
-      } else {
-        navbar.classList.remove('nav-active');
-      }
+    new Typed(".auto-type", {
+      strings: [
+        "The one-step sanctuary to release stress and restore calm.",
+        "Breathe deeper, rest easier, and live a stress-free life."
+      ],
+      typeSpeed: 42,
+      backSpeed: 24,
+      backDelay: 1800,
+      loop: true
+    });
+
+    // Interactive 4-4-4 breathing cue synchronized with CSS animation (12s loop)
+    const breathCard = document.getElementById("breathCard");
+    const breathPhase = document.getElementById("breathPhase");
+    const breathToggle = document.getElementById("breathToggle");
+    const phases = ["Inhale", "Hold", "Exhale"];
+    let phaseIdx = 0;
+    let breathPaused = false;
+
+    const advancePhase = () => {
+      if (breathPaused || !breathPhase) return;
+      breathPhase.textContent = phases[phaseIdx];
+      phaseIdx = (phaseIdx + 1) % phases.length;
     };
+    advancePhase();
+    setInterval(advancePhase, 4000);
+
+    if (breathToggle && breathCard) {
+      breathToggle.addEventListener("click", () => {
+        breathPaused = !breathPaused;
+        breathCard.classList.toggle("paused", breathPaused);
+        breathToggle.textContent = breathPaused ? "Resume Guide" : "Pause Guide";
+        if (breathPaused && breathPhase) {
+          breathPhase.textContent = "Paused";
+        } else {
+          phaseIdx = 0;
+          advancePhase();
+        }
+      });
+    }
   </script>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./serviceworker.js')
-          .then((reg) => console.log('Success', reg.scope))
-          .catch((err) => console.log('Error', err))
-      })
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./serviceworker.js").catch(() => {});
+      });
     }
   </script>
   <script src="js/index.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
   <script src="js/script.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
-    AOS.init();
+    AOS.init({ once: true, duration: 700 });
   </script>
 </body>
 
