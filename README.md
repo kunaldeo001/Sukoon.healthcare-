@@ -50,11 +50,11 @@ Every contribution counts.
 1. Ensure that you have Git installed and working properly.
 2. Fork the repo by clicking on 'Fork' above.
 3. Clone the project by running git clone <forked_project_url>.
-4. Confused about where to start? Check out [good-first-issue](https://github.com/Susmita-Dey/Sukoon/labels/good%20first%20issue).
+4. Confused about where to start? Check out good first issues in the repository.
 5. Make a separate branch with the issue name ex. issue#485.
-6. You are good to go. Change the code and we will be waiting for your exciting PRs.
+6. You are good to go. Change the code and submit your pull requests.
 
-For contributing guidelines and standards, visit [contributing.md](https://github.com/Susmita-Dey/Sukoon/blob/main/CONTRIBUTING.md).
+For contributing guidelines and standards, visit [contributing.md](./CONTRIBUTING.md).
 
 ## Our Logo <a name = "logo"></a>
 <img src="./logo.png" width=140px height=110px alt="logo">
@@ -82,22 +82,11 @@ For contributing guidelines and standards, visit [contributing.md](https://githu
 
 ## 😎 Project Admin <a name = "admin"></a>
 
-<table>
-  <tr>
-<td align="center"><a href="https://github.com/Susmita-Dey"><img src="https://avatars.githubusercontent.com/u/79099734?v=4" width="100px;" alt=""/><br /><sub><b>Susmita Dey</b></sub></a></td>
-  </tr>
-</table>
+- **Kunal Deo** (<kunaldeo001@gmail.com>)
 
-<h2>Project Contributors⭐</h2>   <a name = "contributors"></a>
-<table align="center">
-<tr>
-<td>
-<a href="https://github.com/Susmita-Dey/Sukoon/graphs/contributors" align="center">
-  <img src="https://contrib.rocks/image?repo=Susmita-Dey/Sukoon" /> 
-</a>
-</td>
-</tr>
-</table>
+<h2>Project Contributor ⭐</h2> <a name = "contributors"></a>
+
+- **Kunal Deo** (<kunaldeo001@gmail.com>)
 
 ---
 
