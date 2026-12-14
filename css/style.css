@@ -729,6 +729,7 @@ header {
   padding: 6px;
   background: var(--bg-deep);
   z-index: 2;
+  overflow: hidden;
   animation: creatorFloat 4.5s ease-in-out infinite;
 }
 
@@ -739,6 +740,12 @@ header {
   border-radius: 50%;
   display: block;
   object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.4s ease;
+}
+
+.creator-avatar-frame:hover img {
+  transform: scale(1.05);
 }
 
 @keyframes creatorFloat {
