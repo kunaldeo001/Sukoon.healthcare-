@@ -4,21 +4,119 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel ="icon" href="../images/favicon-enhanced.png">
-    <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Dancing+Script&family=Itim&family=Oleo+Script+Swash+Caps&family=Permanent+Marker&display=swap" rel="stylesheet">
-    <title>Sukoon - Coming Soon</title>
+    <link rel="icon" href="../images/favicon-enhanced.png" />
+    <title>Sukoon — Coming Soon</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(circle at 80% 20%, rgba(246, 194, 122, 0.12), transparent 40%),
+          radial-gradient(circle at 20% 80%, rgba(107, 232, 206, 0.14), transparent 40%),
+          #071a1d;
+        color: #f5f1e8;
+      }
+
+      .coming-card {
+        max-width: 540px;
+        width: 100%;
+        background: rgba(15, 48, 54, 0.78);
+        border: 1px solid rgba(107, 232, 206, 0.28);
+        border-radius: 26px;
+        padding: 2.75rem 2.2rem;
+        text-align: center;
+        box-shadow: 0 24px 60px rgba(3, 12, 14, 0.55);
+      }
+
+      .coming-logo {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(107, 232, 206, 0.45);
+        margin-bottom: 1.25rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(107, 232, 206, 0.12);
+        border: 1px solid rgba(107, 232, 206, 0.3);
+        color: #6be8ce;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 0.75rem;
+      }
+
+      p {
+        color: #b4ccce;
+        font-size: 1rem;
+        line-height: 1.65;
+        margin-bottom: 1.8rem;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.82rem 1.55rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #6be8ce, #2ebfa5);
+        color: #071a1d;
+      }
+
+      .btn-secondary {
+        background: rgba(245, 241, 232, 0.08);
+        border: 1px solid rgba(245, 241, 232, 0.24);
+        color: #f5f1e8;
+      }
+    </style>
   </head>
   <body>
+    <main class="coming-card">
+      <img src="../logo.png" alt="Sukoon Logo" class="coming-logo" />
+      <div class="badge">In Progress</div>
       <h1>Coming Soon</h1>
-      <h3>This site is under maintainance.<br />We'll release our new services very
-        soon!!!</h3>
-      <hr>
-      <p id="launch"></p>
-      <h3><a href="https://sukoon-stress-free.netlify.app/#services">Meanwhile click here to enjoy our other services!</a></h3>
-  
-    </body>
-<!--     <script src="../js/comingSoon.js"></script> -->
+      <p>
+        This wellness experience is currently under maintenance and thoughtful crafting. Meanwhile, explore our other calm therapies.
+      </p>
+      <div class="cta-row">
+        <a href="../index.html#services" class="btn btn-primary">Explore Therapies</a>
+        <a href="../index.html" class="btn btn-secondary">Back to Home</a>
+      </div>
+    </main>
+  </body>
 </html>
