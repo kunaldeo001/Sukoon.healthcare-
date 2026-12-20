@@ -32,6 +32,30 @@ html {
   background-color: var(--bg-deep);
 }
 
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  background: var(--accent-teal);
+  color: var(--bg-deep);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 3px;
+}
+
 body {
   font-family: var(--font-sans);
   background: radial-gradient(circle at 12% 10%, rgba(46, 191, 165, 0.12), transparent 36%),
@@ -97,6 +121,7 @@ body {
   right: 1.75rem;
   width: 48px;
   height: 48px;
+  border: none;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent-teal), var(--accent-teal-strong));
   color: var(--bg-deep);
@@ -213,21 +238,21 @@ body {
 }
 
 .login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(135deg, var(--accent-teal), var(--accent-teal-strong));
   border: none;
   border-radius: 999px;
   padding: 0.65rem 1.4rem;
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 8px 24px rgba(46, 191, 165, 0.28);
-}
-
-.login-button a {
   text-decoration: none;
   color: var(--bg-deep);
   font-weight: 700;
   font-size: 0.88rem;
   letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 24px rgba(46, 191, 165, 0.28);
 }
 
 .login-button:hover {
@@ -237,6 +262,8 @@ body {
 
 .hamburger {
   display: none;
+  background: none;
+  border: none;
   cursor: pointer;
   color: var(--text-primary);
   font-size: 1.5rem;
@@ -1206,5 +1233,19 @@ footer {
   .hero-stats,
   .footer-side-col {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

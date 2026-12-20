@@ -6,6 +6,17 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sukoon — Stress Relief &amp; Mental Wellness</title>
+  <meta
+    name="description"
+    content="Sukoon is a calm mental wellness and stress-relief platform featuring guided breathing, audio, reading, yoga, laughing, talking, child, and spiritual therapies."
+  />
+  <meta property="og:title" content="Sukoon — Stress Relief &amp; Mental Wellness" />
+  <meta
+    property="og:description"
+    content="Find your calm and live stress-free with curated wellness therapies, guided breathing, and mindful resources."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./logo.png" />
   <link rel="icon" href="./images/favicon-enhanced.png" />
   <link rel="apple-touch-icon" href="./images/favicon-enhanced.png" />
   <link rel="manifest" href="manifest.json" />
@@ -17,15 +28,17 @@
 </head>
 
 <body onload="myFunction()">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- Preloader -->
   <div class="loading-wrapper">
     <img src="./logo.png" id="loading" alt="Loading Sukoon" />
   </div>
 
   <!-- Back to top button -->
-  <div id="back-top-div" class="back-top-wrap hidden" aria-label="Back to top">
+  <button type="button" id="back-top-div" class="back-top-wrap hidden" aria-label="Back to top">
     <i class="fas fa-arrow-up"></i>
-  </div>
+  </button>
 
   <!-- Navigation -->
   <nav class="nav" id="nav">
@@ -46,11 +59,11 @@
     </div>
 
     <div class="nav-actions">
-      <button class="login-button"><a href="html/login.html">SignUp / Login</a></button>
-      <div class="hamburger" id="ham" aria-label="Toggle menu">
+      <a href="html/login.html" class="login-button">SignUp / Login</a>
+      <button type="button" class="hamburger" id="ham" aria-label="Toggle menu" aria-expanded="false">
         <i class="cancel fa-solid fa-xmark"></i>
         <i class="burger fa-solid fa-bars"></i>
-      </div>
+      </button>
     </div>
   </nav>
 
@@ -119,6 +132,7 @@
     </div>
   </header>
 
+  <main id="main-content">
   <!-- About Section -->
   <section id="about" class="about">
     <div class="section-shell">
@@ -450,7 +464,7 @@
 
       <div class="accordion">
         <div class="accordion__item">
-          <button class="accordion__btn" type="button">
+          <button class="accordion__btn" type="button" aria-expanded="false">
             <span class="accordion__caption"><i class="far fa-lightbulb"></i>Who created Sukoon and what is its goal?</span>
             <span class="accordion__icon"><i class="fa fa-plus"></i></span>
           </button>
@@ -463,7 +477,7 @@
         </div>
 
         <div class="accordion__item">
-          <button class="accordion__btn" type="button">
+          <button class="accordion__btn" type="button" aria-expanded="false">
             <span class="accordion__caption"><i class="far fa-lightbulb"></i>What are the services we offer?</span>
             <span class="accordion__icon"><i class="fa fa-plus"></i></span>
           </button>
@@ -476,7 +490,7 @@
         </div>
 
         <div class="accordion__item">
-          <button class="accordion__btn" type="button">
+          <button class="accordion__btn" type="button" aria-expanded="false">
             <span class="accordion__caption"><i class="far fa-lightbulb"></i>How can you contact us?</span>
             <span class="accordion__icon"><i class="fa fa-plus"></i></span>
           </button>
@@ -489,7 +503,7 @@
         </div>
 
         <div class="accordion__item">
-          <button class="accordion__btn" type="button">
+          <button class="accordion__btn" type="button" aria-expanded="false">
             <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Reading &amp; Audio Therapy?</span>
             <span class="accordion__icon"><i class="fa fa-plus"></i></span>
           </button>
@@ -502,7 +516,7 @@
         </div>
 
         <div class="accordion__item">
-          <button class="accordion__btn" type="button">
+          <button class="accordion__btn" type="button" aria-expanded="false">
             <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Yoga, Laughing &amp; Talking Therapy?</span>
             <span class="accordion__icon"><i class="fa fa-plus"></i></span>
           </button>
@@ -515,7 +529,7 @@
         </div>
 
         <div class="accordion__item">
-          <button class="accordion__btn" type="button">
+          <button class="accordion__btn" type="button" aria-expanded="false">
             <span class="accordion__caption"><i class="far fa-lightbulb"></i>What is Child &amp; Spiritual Therapy?</span>
             <span class="accordion__icon"><i class="fa fa-plus"></i></span>
           </button>
@@ -529,6 +543,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
   <footer>
