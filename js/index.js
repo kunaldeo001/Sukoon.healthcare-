@@ -4,63 +4,78 @@ const cancel = document.querySelector(".cancel");
 const menu = document.getElementById("menu");
 const login = document.querySelector(".login-button");
 
-cancel.style.display = "none";
-
-const toggleMenu = () => {
-  if (menu.classList.contains("open")) {
-    menu.classList.remove("open");
-    cancel.style.display = "none";
-    login.style.display = "block";
-    burger.style.display = "block";
-    //   menu.style.display = "block";
-    console.log("open");
-  } else {
-    menu.classList.add("open");
-    login.style.display = "none";
-    burger.style.display = "none";
-    cancel.style.display = "block";
-    //   menu.style.display = "none";
-    console.log("close");
-  }
-};
-
-// select all accordion items
-const accItems = document.querySelectorAll(".accordion__item");
-
-// add a click event for all items
-accItems.forEach((acc) => acc.addEventListener("click", toggleAcc));
-
-function toggleAcc() {
-  // remove active class from all items exept the current item (this)
-  accItems.forEach((item) => item != this ? item.classList.remove("accordion__item--active") : null
-  );
-
-  // toggle active class on current item
-  if (this.classList != "accordion__item--active") {
-    this.classList.toggle("accordion__item--active");
-  }
+if (cancel) {
+  cancel.style.display = "none";
 }
 
+const setMenuOpen = (isOpen) => {
+  if (!menu) return;
+  menu.classList.toggle("open", isOpen);
+  if (ham) ham.setAttribute("aria-expanded", String(isOpen));
+  if (cancel) cancel.style.display = isOpen ? "block" : "none";
+  if (burger) burger.style.display = isOpen ? "none" : "block";
+  if (login) login.style.display = isOpen ? "none" : "";
+};
 
-const backTopElement = document.getElementById("back-top-div");
-const minScolledAmountToBackTop = 800;
+const toggleMenu = () => {
+  if (!menu) return;
+  setMenuOpen(!menu.classList.contains("open"));
+};
 
-window.addEventListener("scroll", () => {
-  if (window.scrollY < minScolledAmountToBackTop) {
-    backTopElement.classList.add("hidden");
-  } else {
-    backTopElement.classList.remove("hidden");
+if (ham) {
+  ham.addEventListener("click", toggleMenu);
+}
+
+document.querySelectorAll(".menu a").forEach((link) => {
+  link.addEventListener("click", () => setMenuOpen(false));
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu && menu.classList.contains("open")) {
+    setMenuOpen(false);
   }
 });
 
-const backTop = () => {
-  window.scrollTo(0, 0);
-};
-
-backTopElement.addEventListener("click", backTop);
-ham.addEventListener("click", toggleMenu);
-
-// Close the drawer when a link inside it is clicked
-document.querySelectorAll('.menu a').forEach(link => {
-  link.addEventListener('click',toggleMenu);
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 768 && menu && menu.classList.contains("open")) {
+    setMenuOpen(false);
+  }
 });
+
+// FAQ Accordion
+const accItems = document.querySelectorAll(".accordion__item");
+
+accItems.forEach((acc) => {
+  const btn = acc.querySelector(".accordion__btn");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const isActive = acc.classList.contains("accordion__item--active");
+    accItems.forEach((item) => {
+      item.classList.remove("accordion__item--active");
+      const itemBtn = item.querySelector(".accordion__btn");
+      if (itemBtn) itemBtn.setAttribute("aria-expanded", "false");
+    });
+    if (!isActive) {
+      acc.classList.add("accordion__item--active");
+      btn.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+// Back-to-top button
+const backTopElement = document.getElementById("back-top-div");
+const minScrolledAmountToBackTop = 600;
+
+if (backTopElement) {
+  window.addEventListener("scroll", () => {
+    if (window.scrollY < minScrolledAmountToBackTop) {
+      backTopElement.classList.add("hidden");
+    } else {
+      backTopElement.classList.remove("hidden");
+    }
+  });
+
+  backTopElement.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
