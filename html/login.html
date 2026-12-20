@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE edge" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="/images/favicon-enhanced.png" />
+  <link rel="icon" href="../images/favicon-enhanced.png" />
   <link rel="stylesheet" href="css/login.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" />
 
@@ -54,18 +54,18 @@
   <div class="alert" id="emptyFieldsAlert" style="display: none">
     Please fill in all fields!
   </div>
-  <img src="../images/signupill.png" alt="" />
+  <img src="../images/signupill.png" alt="Sukoon wellness sign-in illustration" />
   <div class="login">
     <div class="welcome">
-      <h1 class="titletext">Welcome Back &#x1F917</h1>
+      <h1 class="titletext">Welcome Back &#x1F917;</h1>
       <span>Please enter your details.</span>
     </div>
     <div class="inputs">
       <span>Email<br /></span>
-      <input class="inputbox" placeholder="Enter your email" id="loginEmail" /><br />
+      <input type="email" class="inputbox" placeholder="Enter your email" id="loginEmail" autocomplete="email" /><br />
       <span>Password<br /></span>
-      <input type="password" class="inputbox" placeholder="••••••••" id="loginPassword" />
-      <i class="fas fa-eye-slash" id="toggleLoginPassword" style="margin-left: -30px; cursor: pointer;"></i>
+      <input type="password" class="inputbox" placeholder="••••••••" id="loginPassword" autocomplete="current-password" />
+      <i class="fas fa-eye-slash" id="toggleLoginPassword" role="button" tabindex="0" aria-label="Toggle login password visibility" style="margin-left: -30px; cursor: pointer;"></i>
     </div>
     <div class="forgotpass">
       <span>Forgot Password</span>
@@ -86,12 +86,12 @@
     </div>
     <div class="inputs">
       <span>Username<br /></span>
-      <input class="inputbox" placeholder="Enter your username" id="signupUsername" /><br />
+      <input type="text" class="inputbox" placeholder="Enter your username" id="signupUsername" autocomplete="username" /><br />
       <span>Email<br /></span>
-      <input class="inputbox" placeholder="Enter your email" id="signupEmail" /><br />
+      <input type="email" class="inputbox" placeholder="Enter your email" id="signupEmail" autocomplete="email" /><br />
       <span>Password<br /></span>
-      <input type="password" class="inputbox" placeholder="••••••••" id="signupPassword" />
-      <i class="fas fa-eye-slash" id="toggleSignupPassword" style="margin-left: -30px; cursor: pointer;"></i>
+      <input type="password" class="inputbox" placeholder="••••••••" id="signupPassword" autocomplete="new-password" />
+      <i class="fas fa-eye-slash" id="toggleSignupPassword" role="button" tabindex="0" aria-label="Toggle signup password visibility" style="margin-left: -30px; cursor: pointer;"></i>
     </div>
     <p class="back-1"><a class="tag1" href="../index.html">&#8592; Back</a></p>
     <div class="button">
@@ -112,6 +112,19 @@
     const signup_btn = document.querySelector(".signupbutton");
     const register = document.querySelector(".register");
     const login = document.querySelector(".login");
+    const loginButton = document.getElementById("loginButton");
+    const signupButton = document.getElementById("signupButton");
+    const emptyFieldsAlert = document.getElementById("emptyFieldsAlert");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function showAlert(el, message) {
+      if (message) el.textContent = message;
+      el.style.display = "block";
+      setTimeout(() => {
+        el.style.display = "none";
+      }, 3000);
+    }
+
     signup_btn.addEventListener("click", () => {
       register.style.display = "block";
       login.style.display = "none";
@@ -120,24 +133,24 @@
       register.style.display = "none";
       login.style.display = "block";
     });
+
     loginButton.addEventListener("click", () => {
       const emailInput = document.getElementById("loginEmail");
       const passwordInput = document.getElementById("loginPassword");
       const loginAlert = document.getElementById("loginAlert");
-      if (emailInput.value.trim() === "" || passwordInput.value.trim() === "") {
-        const emptyFieldsAlert = document.getElementById("emptyFieldsAlert");
-        emptyFieldsAlert.style.display = "block";
-        setTimeout(() => {
-          emptyFieldsAlert.style.display = "none";
-        }, 3000);
-      } else {
-        emailInput.value = ""; // Clear email input
-        passwordInput.value = ""; // Clear password input
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
 
-        loginAlert.style.display = "block";
-        setTimeout(() => {
-          loginAlert.style.display = "none";
-        }, 3000);
+      if (!email || !password) {
+        showAlert(emptyFieldsAlert, "Please fill in all fields!");
+      } else if (!emailPattern.test(email)) {
+        showAlert(emptyFieldsAlert, "Please enter a valid email address!");
+      } else if (password.length < 6) {
+        showAlert(emptyFieldsAlert, "Password must be at least 6 characters!");
+      } else {
+        emailInput.value = "";
+        passwordInput.value = "";
+        showAlert(loginAlert);
       }
     });
 
@@ -146,26 +159,21 @@
       const emailInput = document.getElementById("signupEmail");
       const passwordInput = document.getElementById("signupPassword");
       const signupAlert = document.getElementById("signupAlert");
+      const username = usernameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
 
-      if (
-        usernameInput.value.trim() === "" ||
-        emailInput.value.trim() === "" ||
-        passwordInput.value.trim() === ""
-      ) {
-        const emptyFieldsAlert = document.getElementById("emptyFieldsAlert");
-        emptyFieldsAlert.style.display = "block";
-        setTimeout(() => {
-          emptyFieldsAlert.style.display = "none";
-        }, 3000);
+      if (!username || !email || !password) {
+        showAlert(emptyFieldsAlert, "Please fill in all fields!");
+      } else if (!emailPattern.test(email)) {
+        showAlert(emptyFieldsAlert, "Please enter a valid email address!");
+      } else if (password.length < 6) {
+        showAlert(emptyFieldsAlert, "Password must be at least 6 characters!");
       } else {
-        usernameInput.value = ""; // Clear username input
-        emailInput.value = ""; // Clear email input
-        passwordInput.value = ""; // Clear password input
-
-        signupAlert.style.display = "block";
-        setTimeout(() => {
-          signupAlert.style.display = "none";
-        }, 3000);
+        usernameInput.value = "";
+        emailInput.value = "";
+        passwordInput.value = "";
+        showAlert(signupAlert);
       }
     });
 
@@ -175,35 +183,28 @@
     function myfunction() {
       preloader.style.display = "none";
     }
-    const toggleLoginPassword = document.querySelector("#toggleLoginPassword");
-    const loginPassword = document.getElementById("loginPassword");
+    function bindPasswordToggle(toggleId, inputId) {
+      const toggleEl = document.getElementById(toggleId);
+      const inputEl = document.getElementById(inputId);
+      if (!toggleEl || !inputEl) return;
 
-    toggleLoginPassword.addEventListener("click", function (e) {
+      const handleToggle = () => {
+        const showing = inputEl.type === "text";
+        inputEl.type = showing ? "password" : "text";
+        toggleEl.className = showing ? "fas fa-eye-slash" : "fas fa-eye";
+      };
 
-      if(loginPassword.type == "text"){
-        loginPassword.type = "password";
-        toggleLoginPassword.className = "fas fa-eye-slash";
-      }
-      else if(loginPassword.type == "password"){
-        loginPassword.type = "text";
-        toggleLoginPassword.className = "fas fa-eye";
-      }
-    });
+      toggleEl.addEventListener("click", handleToggle);
+      toggleEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleToggle();
+        }
+      });
+    }
 
-    const toggleSignupPassword = document.querySelector("#toggleSignupPassword");
-    const signupPassword = document.getElementById("signupPassword");
-
-    toggleSignupPassword.addEventListener("click", function (e) {
-
-      if(signupPassword.type == "text"){
-        signupPassword.type = "password";
-        toggleSignupPassword.className = "fas fa-eye-slash";
-      }
-      else if(signupPassword.type == "password"){
-        signupPassword.type = "text";
-        toggleSignupPassword.className = "fas fa-eye";
-      }
-    });
+    bindPasswordToggle("toggleLoginPassword", "loginPassword");
+    bindPasswordToggle("toggleSignupPassword", "signupPassword");
   </script>
 
 </body>
