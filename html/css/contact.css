@@ -9,7 +9,7 @@
     width: 100%;
     height: -webkit-fill-available;
     position: fixed;
-    background: #fff url(/images/Spin-Preloader-1.gif) no-repeat center;
+    background: #fff url(../../images/Spin-Preloader-1.gif) no-repeat center;
     z-index: 9999999;
 }
 .header {
@@ -77,27 +77,15 @@ a {
   text-decoration: none;
   color: #fff;
 }
-a .btn {
-  margin-top: 18px;
+.form-container .btn {
+  margin: 18px auto 0;
   border: 2px solid #137afc;
   color: #fff;
   cursor: pointer;
   background-color:  #137afc;
   box-shadow: inset 0 0 0 0 #137afc;
   border-radius: 8px;
-  -webkit-border-radius: 8px;
-  -moz-border-radius: 8px;
-  -ms-border-radius: 8px;
-  -o-border-radius: 8px;
   transition: ease-out 0.4s;
-  -webkit-transition: ease-out 0.4s;
-  -moz-transition: ease-out 0.4s;
-  -ms-transition: ease-out 0.4s;
-  -o-transition: ease-out 0.4s;
-}
-
-a .btn {
-  display: block;
   text-decoration: none;
   font-family: "Montserrat", sans-serif;
   font-weight: 500;
@@ -109,7 +97,7 @@ a .btn {
   align-items: center;
 }
 
-a .btn:hover {
+.form-container .btn:hover {
   border: 2px solid #137afc;
   box-shadow: inset 130px 0 0 0 #fff;
   color: #137afc;
