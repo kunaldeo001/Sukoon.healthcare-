@@ -1,29 +1,32 @@
-var count = new Date ("Sep 25, 2022 00:00:00").getTime();
-var x = setInterval(function(){
-    var now = new Date().getTime();
-    var distance = count-now;
-    var days = Math.floor(distance/(1000*60*60*24));
-    var hours = Math.floor((distance%(1000*60*60*24)) / (1000*60*60));
-    var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
-    var seconds = Math.floor((distance%(1000*60)) / 1000);
-    function formatTime(days){
-        return days<10 ?(`0${days}`):days;
-    }  
+const launchElement = document.getElementById("launch");
+const targetDate = new Date("Sep 25, 2022 00:00:00").getTime();
 
-    function formatTime(hours){
-        return hours<10 ?(`0${hours}`):hours;
-    }    
-    
-    function formatTime(minutes){
-        return minutes<10 ?(`0${minutes}`):minutes;
-    }    
-    
-    function formatTime(seconds){
-        return seconds<10 ?(`0${seconds}`):seconds;
+const formatTime = (value) => (value < 10 ? `0${value}` : String(value));
+
+if (launchElement) {
+  const updateCountdown = () => {
+    const distance = targetDate - Date.now();
+    if (distance <= 0) {
+      launchElement.textContent = "Launching Soon";
+      return false;
     }
-    document.getElementById("launch").innerHTML = formatTime(days)+ " Days &nbsp;&nbsp;"+formatTime(hours)+" Hours &nbsp;&nbsp;"+formatTime(minutes)+" Minutes &nbsp;&nbsp;"+formatTime(seconds)+ " Seconds To Go...";
-    if (distance < 0){
-        clearInterval(x);
-        document.getElementById("launch").innerHTML = "Expired" 
-    }
-},1000);
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    launchElement.textContent =
+      `${formatTime(days)} Days  ${formatTime(hours)} Hours  ` +
+      `${formatTime(minutes)} Minutes  ${formatTime(seconds)} Seconds To Go...`;
+    return true;
+  };
+
+  if (updateCountdown()) {
+    const timer = setInterval(() => {
+      if (!updateCountdown()) {
+        clearInterval(timer);
+      }
+    }, 1000);
+  }
+}

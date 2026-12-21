@@ -1,10 +1,14 @@
-const scroll_button = document.querySelector(".smooth-scroll");
-for(let i of scroll_button)
-{
-    i.addEventListener('click',function(e){
-        e.preventDefault();
-        const target = this.getAttribute('href');
-        const target_position = document.querySelector(target);
-        target_position.scrollIntoView({scrollTop:target.scrollTop,behavior:'smooth'}); 
-    });
-} 
+const scrollButtons = document.querySelectorAll(".smooth-scroll");
+
+scrollButtons.forEach((button) => {
+  button.addEventListener("click", (event) => {
+    const targetSelector = button.getAttribute("href");
+    if (!targetSelector || !targetSelector.startsWith("#")) return;
+
+    const targetElement = document.querySelector(targetSelector);
+    if (!targetElement) return;
+
+    event.preventDefault();
+    targetElement.scrollIntoView({ behavior: "smooth" });
+  });
+});
