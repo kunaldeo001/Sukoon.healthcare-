@@ -120,12 +120,12 @@
         <div class="breath-title">60-Second Calm Reset</div>
         <div class="breath-orb-wrap">
           <div class="breath-ring"></div>
-          <div class="breath-orb" id="breathPhase">Breathe</div>
+          <div class="breath-orb" id="breathPhase" aria-live="polite">Breathe</div>
         </div>
         <p class="breath-caption">
           Follow the glowing orb: inhale slowly as it expands, hold gently, and exhale stress away.
         </p>
-        <button type="button" class="breath-toggle" id="breathToggle">
+        <button type="button" class="breath-toggle" id="breathToggle" aria-pressed="false">
           Pause Guide
         </button>
       </aside>
@@ -622,26 +622,31 @@
       }
       document.body.style.overflowY = "auto";
     }
+    setTimeout(myFunction, 3000);
 
     const navbar = document.querySelector("#nav");
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 60) {
-        navbar.classList.add("nav-active");
-      } else {
-        navbar.classList.remove("nav-active");
-      }
-    });
+    if (navbar) {
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 60) {
+          navbar.classList.add("nav-active");
+        } else {
+          navbar.classList.remove("nav-active");
+        }
+      });
+    }
 
-    new Typed(".auto-type", {
-      strings: [
-        "The one-step sanctuary to release stress and restore calm.",
-        "Breathe deeper, rest easier, and live a stress-free life."
-      ],
-      typeSpeed: 42,
-      backSpeed: 24,
-      backDelay: 1800,
-      loop: true
-    });
+    if (typeof Typed !== "undefined") {
+      new Typed(".auto-type", {
+        strings: [
+          "The one-step sanctuary to release stress and restore calm.",
+          "Breathe deeper, rest easier, and live a stress-free life."
+        ],
+        typeSpeed: 42,
+        backSpeed: 24,
+        backDelay: 1800,
+        loop: true
+      });
+    }
 
     // Interactive 4-4-4 breathing cue synchronized with CSS animation (12s loop)
     const breathCard = document.getElementById("breathCard");
@@ -650,25 +655,42 @@
     const phases = ["Inhale", "Hold", "Exhale"];
     let phaseIdx = 0;
     let breathPaused = false;
+    let breathTimer = null;
 
     const advancePhase = () => {
       if (breathPaused || !breathPhase) return;
       breathPhase.textContent = phases[phaseIdx];
       phaseIdx = (phaseIdx + 1) % phases.length;
     };
-    advancePhase();
-    setInterval(advancePhase, 4000);
+
+    const startBreathCycle = () => {
+      if (breathTimer) clearInterval(breathTimer);
+      phaseIdx = 0;
+      if (breathPhase) {
+        breathPhase.style.animation = "none";
+        void breathPhase.offsetWidth;
+        breathPhase.style.animation = "";
+      }
+      advancePhase();
+      breathTimer = setInterval(advancePhase, 4000);
+    };
+
+    startBreathCycle();
 
     if (breathToggle && breathCard) {
       breathToggle.addEventListener("click", () => {
         breathPaused = !breathPaused;
         breathCard.classList.toggle("paused", breathPaused);
+        breathToggle.setAttribute("aria-pressed", String(breathPaused));
         breathToggle.textContent = breathPaused ? "Resume Guide" : "Pause Guide";
-        if (breathPaused && breathPhase) {
-          breathPhase.textContent = "Paused";
+        if (breathPaused) {
+          if (breathTimer) {
+            clearInterval(breathTimer);
+            breathTimer = null;
+          }
+          if (breathPhase) breathPhase.textContent = "Paused";
         } else {
-          phaseIdx = 0;
-          advancePhase();
+          startBreathCycle();
         }
       });
     }
