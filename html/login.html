@@ -51,7 +51,7 @@
         "></div>
   </div>
 
-  <div class="alert" id="emptyFieldsAlert" style="display: none">
+  <div class="alert" id="emptyFieldsAlert" role="alert" aria-live="assertive" style="display: none">
     Please fill in all fields!
   </div>
   <img src="../images/signupill.png" alt="Sukoon wellness sign-in illustration" />
@@ -68,7 +68,7 @@
       <i class="fas fa-eye-slash" id="toggleLoginPassword" role="button" tabindex="0" aria-label="Toggle login password visibility" style="margin-left: -30px; cursor: pointer;"></i>
     </div>
     <div class="forgotpass">
-      <span>Forgot Password</span>
+      <span id="forgotPasswordBtn" role="button" tabindex="0" style="cursor: pointer;">Forgot Password</span>
     </div>
     <p class="back"><a class="tag" href="../index.html">&#8592; Back</a></p>
     <div class="button">
@@ -104,8 +104,8 @@
   </div>
 
   <!-- Alert messages -->
-  <div class="alert" id="loginAlert">Sign in successful!</div>
-  <div class="alert" id="signupAlert">Sign up successful!</div>
+  <div class="alert" id="loginAlert" role="status" aria-live="polite">Sign in successful!</div>
+  <div class="alert" id="signupAlert" role="status" aria-live="polite">Sign up successful!</div>
 
   <script>
     const signin_btn = document.querySelector(".signinbutton");
@@ -114,6 +114,7 @@
     const login = document.querySelector(".login");
     const loginButton = document.getElementById("loginButton");
     const signupButton = document.getElementById("signupButton");
+    const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
     const emptyFieldsAlert = document.getElementById("emptyFieldsAlert");
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -124,6 +125,47 @@
         el.style.display = "none";
       }, 3000);
     }
+
+    const handleForgotPassword = () => {
+      const emailInput = document.getElementById("loginEmail");
+      const loginAlert = document.getElementById("loginAlert");
+      const email = emailInput.value.trim();
+
+      if (!email || !emailPattern.test(email)) {
+        showAlert(emptyFieldsAlert, "Enter a valid email above to reset your password!");
+        emailInput.focus();
+      } else {
+        showAlert(loginAlert, `Password reset link sent to ${email}`);
+      }
+    };
+
+    if (forgotPasswordBtn) {
+      forgotPasswordBtn.addEventListener("click", handleForgotPassword);
+      forgotPasswordBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleForgotPassword();
+        }
+      });
+    }
+
+    ["loginEmail", "loginPassword"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") loginButton.click();
+        });
+      }
+    });
+
+    ["signupUsername", "signupEmail", "signupPassword"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") signupButton.click();
+        });
+      }
+    });
 
     signup_btn.addEventListener("click", () => {
       register.style.display = "block";
@@ -150,7 +192,7 @@
       } else {
         emailInput.value = "";
         passwordInput.value = "";
-        showAlert(loginAlert);
+        showAlert(loginAlert, "Sign in successful!");
       }
     });
 
