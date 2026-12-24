@@ -332,10 +332,13 @@ header {
   color: #adb5bd;
 }
 
-.aasan1 button {
+.aasan1 button,
+.aasan1 .read-more-btn {
+  display: inline-block;
   padding: 0.5em 1.2em;
   border-radius: 7px;
   color: #007EA7;
+  background-color: #f8f9fa;
   border: 2px solid #00a8e8;
   transition: 0.3s ease-in-out;
 }
@@ -357,7 +360,8 @@ a {
   text-decoration: none;
 }
 
-.aasan1 button:hover {
+.aasan1 button:hover,
+.aasan1 .read-more-btn:hover {
   color: white;
   background-color: #00a8e8;
   border: 2px solid #007EA7;
