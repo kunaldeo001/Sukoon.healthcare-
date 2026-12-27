@@ -128,8 +128,10 @@
         <div class="row">
           <div class="col-md-8">
             <input
+              id="chatTopicInput"
               placeholder="Hi how can I help you today?"
               class="text_box"
+              aria-label="How can we help you today?"
             />
           </div>
 
@@ -147,15 +149,18 @@
         <div class="row">
           <div class="col-md-8">
             <input
+              id="chatMessageInput"
               placeholder="Start typing here..."
               class="input_box"
+              aria-label="Your message"
             />
         </div>
     
       </div>
       <div class="spacer"></div>
 
-      <button type="submit" class="btn submit">SUBMIT</button>
+      <button type="button" class="btn submit" id="chatSubmitBtn">SUBMIT</button>
+      <p id="chatResponse" role="status" aria-live="polite" style="margin-top: 1rem; color: #e2e8f0; font-weight: 500;"></p>
       <div class="spacer_large"></div>
 
     </section>
@@ -335,6 +340,40 @@
       };
 
       backTopElement.addEventListener("click", backTop);
+
+      const chatSubmitBtn = document.getElementById("chatSubmitBtn");
+      const chatTopicInput = document.getElementById("chatTopicInput");
+      const chatMessageInput = document.getElementById("chatMessageInput");
+      const chatResponse = document.getElementById("chatResponse");
+
+      if (chatSubmitBtn && chatResponse) {
+        const handleChatSubmit = () => {
+          const combined = `${chatTopicInput ? chatTopicInput.value.trim() : ""} ${chatMessageInput ? chatMessageInput.value.trim() : ""}`.trim();
+          if (!combined) {
+            chatResponse.textContent = "Please share how you're feeling above so we can suggest a helpful therapy.";
+            return;
+          }
+          const lower = combined.toLowerCase();
+          if (lower.includes("sleep") || lower.includes("music") || lower.includes("calm")) {
+            chatResponse.textContent = "Try our Audio Therapy playlists and soundscapes for deep relaxation, or use the 60-second breathing guide on the home page.";
+          } else if (lower.includes("stress") || lower.includes("anxiety") || lower.includes("panic")) {
+            chatResponse.textContent = "Take a slow 4-second inhale, hold for 4, exhale for 4. You can also explore Yoga Therapy or consult a specialist via Consult A Doctor.";
+          } else {
+            chatResponse.textContent = "Thank you for sharing. You're not alone — explore Talking Therapy, Audio Therapy, or reach out at kunaldeo001@gmail.com for support.";
+          }
+          if (chatTopicInput) chatTopicInput.value = "";
+          if (chatMessageInput) chatMessageInput.value = "";
+        };
+
+        chatSubmitBtn.addEventListener("click", handleChatSubmit);
+        [chatTopicInput, chatMessageInput].forEach((input) => {
+          if (input) {
+            input.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") handleChatSubmit();
+            });
+          }
+        });
+      }
     </script>
   </body>
 </html>
