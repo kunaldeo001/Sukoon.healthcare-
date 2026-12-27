@@ -996,6 +996,29 @@ header {
   color: var(--bg-deep) !important;
 }
 
+.owl-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+
+.owl-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50% !important;
+  border: none !important;
+  background: rgba(180, 204, 206, 0.28) !important;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.owl-dot.active {
+  width: 26px;
+  border-radius: 999px !important;
+  background: var(--accent-teal) !important;
+}
+
 /* FAQ Accordion */
 .faq .accordion {
   max-width: 860px;
