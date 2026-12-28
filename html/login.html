@@ -224,8 +224,9 @@
   <script>
     const preloader = document.getElementById("load");
     function myfunction() {
-      preloader.style.display = "none";
+      if (preloader) preloader.style.display = "none";
     }
+    setTimeout(myfunction, 3000);
     function bindPasswordToggle(toggleId, inputId) {
       const toggleEl = document.getElementById(toggleId);
       const inputEl = document.getElementById(inputId);

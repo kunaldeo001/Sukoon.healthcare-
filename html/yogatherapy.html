@@ -449,9 +449,13 @@
       var preloader = document.getElementById('load');
       var scroll = document.getElementById('main');
       function myfunction(){
-          preloader.style.display='none';
-          scroll.style.overflow='hidden';
+          if (preloader) preloader.style.display='none';
+          if (scroll) {
+            scroll.style.overflowX='hidden';
+            scroll.style.overflowY='auto';
+          }
       }
+      setTimeout(myfunction, 3000);
       const backTopElement = document.getElementById("back-top-div");
       const minScolledAmountToBackTop = 800;
 

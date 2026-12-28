@@ -643,9 +643,15 @@
   <script>
     var preloader = document.getElementById('load');
     var scroll = document.getElementById('main');
+    var preloaderDismissed = false;
     function myfunction() {
-      preloader.style.display = 'none';
-      scroll.style.overflow = 'scroll';
+      if (preloaderDismissed) return;
+      preloaderDismissed = true;
+      if (preloader) preloader.style.display = 'none';
+      if (scroll) {
+        scroll.style.overflowX = 'hidden';
+        scroll.style.overflowY = 'auto';
+      }
 
       const backTopElement = document.getElementById("back-top-div");
       const minScolledAmountToBackTop = 800;
@@ -665,6 +671,7 @@
       backTopElement.addEventListener("click", backTop);
 
     }
+    setTimeout(myfunction, 3000);
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
 </body>
