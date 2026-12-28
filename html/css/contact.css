@@ -102,3 +102,22 @@ a {
   box-shadow: inset 130px 0 0 0 #fff;
   color: #137afc;
 }
+
+:focus-visible {
+  outline: 2px solid #6be8ce;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
