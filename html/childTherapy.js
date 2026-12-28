@@ -21,6 +21,7 @@ if (nav) {
 const closeMenu = () => {
   if (!menu || !ham) return;
   menu.classList.remove("open");
+  ham.setAttribute("aria-expanded", "false");
   ham.innerHTML = HAMBURGER_ICON;
 };
 
@@ -30,6 +31,7 @@ const toggleMenu = () => {
     closeMenu();
   } else {
     menu.classList.add("open");
+    ham.setAttribute("aria-expanded", "true");
     ham.innerHTML = CLOSE_ICON;
   }
 };
@@ -46,7 +48,19 @@ function scrolll() {
 
 if (ham) {
   ham.addEventListener("click", toggleMenu);
+  ham.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleMenu();
+    }
+  });
 }
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu && menu.classList.contains("open")) {
+    closeMenu();
+  }
+});
 
 closeLinks.forEach((ele) => {
   ele.addEventListener("click", closeMenu);
