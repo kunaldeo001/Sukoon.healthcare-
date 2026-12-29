@@ -21,7 +21,7 @@
   <div id="load">
     <div style="background-color: white; height: 25vh; width: 100%; position: relative; top: -70px;"></div>
   </div>
-  <div id="back-top-div" class="back-top-wrap">
+  <div id="back-top-div" class="back-top-wrap hidden" role="button" tabindex="0" aria-label="Back to top">
     <i class="fas fa-arrow-up"></i>
   </div>
 
@@ -388,9 +388,9 @@
 
       window.addEventListener("scroll", () => {
         if (window.scrollY < minScolledAmountToBackTop) {
-          backTopElement.classList.add("hidden");
+          if (backTopElement) backTopElement.classList.add("hidden");
         } else {
-          backTopElement.classList.remove("hidden");
+          if (backTopElement) backTopElement.classList.remove("hidden");
         }
       });
 
@@ -398,7 +398,10 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       };
 
-      backTopElement.addEventListener("click", backTop);
+      if (backTopElement) {
+        backTopElement.addEventListener("click", backTop);
+        backTopElement.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); backTop(); } });
+      }
 </script>
 </body>
 
