@@ -386,10 +386,10 @@
     }
     setTimeout(myfunction, 3000);
     const backTopElement = document.getElementById("back-top-div");
-      const minScolledAmountToBackTop = 800;
+      const minScrolledAmountToBackTop = 800;
 
       window.addEventListener("scroll", () => {
-        if (window.scrollY < minScolledAmountToBackTop) {
+        if (window.scrollY < minScrolledAmountToBackTop) {
           if (backTopElement) backTopElement.classList.add("hidden");
         } else {
           if (backTopElement) backTopElement.classList.remove("hidden");
